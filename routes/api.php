@@ -30,5 +30,5 @@ Route::get('/event/{id}/attendee/{studentId}' , [UserController::class,'checkIfA
 Route::get('/event/attendance/{studentId}' , [EventAttendeesController::class,'fetchAllEventsWithAttendee']);
 
 //------------------------EXPERIMENTATION APIs-------------------------\\
-Route::delete('/delete/{id}',[EventController::class,'destroy']);
+Route::delete('/delete/{id}',[EventController::class,'destroy'])->middleware(['auth:sanctum', 'admin']);
 Route::get('/adminevent/{id}', [EventDetailsController::class, 'showEventDetails']);
